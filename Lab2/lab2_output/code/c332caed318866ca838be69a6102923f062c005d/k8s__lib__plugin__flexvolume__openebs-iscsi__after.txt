@@ -1,0 +1,308 @@
+#!/bin/bash
+
+# This file implements the K8s FlexVolume Interface
+#  for dedicated OpenEBS Storage, using iscsi to 
+#  connect to the OpenEBS VSM/Volume. 
+#
+# This file should be placed in the flexvolume plugin dir 
+# on all the  k8s minion nodes
+# 
+# This version only support two functions:
+# - mount : create an VSM if not already present and mount it 
+# - unmount : unmount the volume 
+#
+# Debug mode can be enabled by specifying "debug : 1", in the
+#  flexvolume options in the k8s yaml spec file. The logs will
+#  be stored under /tmp/logs/openebs-iscsi/openebs-iscsi.log
+#
+# For interacting with the OpenEBS storage, json/yaml files are used. 
+# The exchanged spec files are located in /tmp/openebs/specs
+#
+
+#Initialize the logs and specs directory, if not already created
+#TBD : Check if this can be moved into the init section
+
+OEBSDEBUG=false
+SPECS_DIR="/tmp/openebs/specs"
+OLOGS_DIR="/tmp/logs/openebs-iscsi"
+mkdir -p ${OLOGS_DIR}
+mkdir -p ${SPECS_DIR}
+
+usage() {
+    err "Invalid usage. Usage: "
+    err "\t$0 init"
+    err "\t$0 mount <mount dir> <json params>"
+    err "\t$0 unmount <mount dir>"
+    err "\t$0 getvolumename <json params>"
+    exit 1
+}
+
+#Error response returned to the K8s-FlexVolume
+#The response should be a valid json. 
+err() {
+    echo -ne $* 1>&2
+}
+
+#Success response returned to the K8s-FlexVolume
+#The response should be a valid json. 
+log() {
+    echo -ne $* >&1
+}
+
+#Dump the debug information into a seperate logger
+#TBD : Check how to push this information into K8s loggers
+debug() {
+    if [ ${OEBSDEBUG} ]; then  echo -e $* >>  ${OLOGS_DIR}/openebs-iscsi.log; fi
+}
+
+
+ismounted() {
+    MOUNT=`findmnt -n ${MNTPATH} 2>/dev/null | cut -d' ' -f1`
+    if [ "${MOUNT}" == "${MNTPATH}" ]; then
+        echo "1"
+    else
+        echo "0"
+    fi
+}
+
+createvolumespec(){
+    VOLUMENAME=$1
+    VOLUMESIZE=$2
+
+    debug "createvolumespec for ${VOLUMENAME} of size ${VOLUMESIZE}"
+    #Clear the previously created volume spec
+    #TBD : Handle the case of multiple invocations
+    clearvolumespec ${VOLUMENAME}
+
+    echo -e "kind: PersistentVolumeClaim\n\
+apiVersion: v1\n\
+metadata:\n\
+  name: ${VOLUMENAME}\n\
+spec:\n\
+  accessModes:\n\
+    - ReadWriteOnce\n\
+  resources:\n\
+    requests:\n\
+      storage: ${VOLUMESIZE}\n" > "${SPECS_DIR}/openebs-${VOLUMENAME}-pvc.yaml"
+
+    debug "createvolumespec created - ${SPECS_DIR}/openebs-${VOLUMENAME}-pvc.yaml"
+
+}
+
+clearvolumespec(){
+    VOLUMENAME=$1
+    debug "clearvolumespec ${VOLUMENAME}"
+    sudo rm -rf "${SPECS_DIR}/openebs-${VOLUMENAME}-pvc.yaml"
+}
+
+checkvolumeexists(){
+    VOLUMENAME=$1      
+    OPENEBS_API_URL=$2     
+  
+    debug "checkvolumeexists ${VOLUMENAME} ${OPENEBS_API_URL}/volume/info/${VOLUMENAME}"
+
+    # Get curl response as well as HTTP Code
+    response=$( curl --write-out %{http_code} --silent \
+                    --output /tmp/logs/openebs-iscsi/checkvolumeexists.json \
+                    "${OPENEBS_API_URL}/volume/info/${VOLUMENAME}" )
+
+    debug "checkvolumeexists - response code ${response} :" 
+    debug "checkvolumeexists - response $(cat /tmp/logs/openebs-iscsi/checkvolumeexists.json )" 
+
+    if [ "${response}" == 200 ] ; then
+        # Volume Exists
+        targetportal=$(jq -r '.annotations.targetportal' /tmp/logs/openebs-iscsi/checkvolumeexists.json)
+        iqn=$(jq -r '.annotations.iqn' /tmp/logs/openebs-iscsi/checkvolumeexists.json)
+        data="${targetportal}\n${iqn}"
+        echo -e "${data}" > /tmp/logs/openebs-iscsi/specs.txt
+        debug "checkvolumeexists - extracted details $(cat /tmp/logs/openebs-iscsi/specs.txt )" 
+        echo 1
+    else
+        # Volume doesn't exist
+        echo 0
+    fi
+}
+
+createvolume(){
+    VOLUMENAME=$1
+    OPENEBS_API_URL=$2
+    VOLUMESIZE=$3
+
+    # Check if volume already exists
+    status=$(checkvolumeexists "${VOLUMENAME}" "${OPENEBS_API_URL}")
+    if [ "${status}" -ne 0 ] ; then
+       # Volume already exists
+       exit 0
+    fi
+    
+    # if it doesn't exist
+    createvolumespec "${VOLUMENAME}" "${VOLUMESIZE}"
+
+    # Get curl response as well as HTTP Code
+    response=$( curl --write-out %{http_code} --silent \
+                    --output /tmp/logs/openebs-iscsi/createvolume.json \
+                    --silent -k -H "Content-Type: application/yaml" \
+                    -XPOST -d "$(cat /tmp/openebs/specs/openebs-${VOLUMENAME}-pvc.yaml)" \
+                    "${OPENEBS_API_URL}/volumes/" )
+
+    sleep 30 
+    # Wait for response from server
+    # until $(curl --output /tmp/logs/openebs-iscsi/createvolume.json --silent --fail -k -H "Content-Type: application/yaml" \
+    #        -XPOST -d "$(cat /tmp/openebs/specs/openebs-${VOLUMENAME}-pvc.yaml)" \
+    #       "${OPENEBS_API_URL}/volumes/"); do
+    #printf '.'
+    # sleep 5 
+    # done
+
+    status=$(checkvolumeexists "${VOLUMENAME}" "${OPENEBS_API_URL}")
+    if [ "${status}" == 0 ] ; then
+       # Error while creating volume
+       echo 0
+    else
+        # Volume created successfully
+        clearvolumespec "${VOLUMENAME}"
+        echo 1
+    fi
+}
+
+deletevolume() {
+    OPENEBS_API_URL=$1
+    VOLUMENAME=$2
+
+    curl "${OPENEBS_API_URL}/volume/delete/${VOLUMENAME}" > /tmp/logs/openebs-iscsi/deletevolume.json 
+    response=$(jq -r '.Status.Reason' /tmp/logs/openebs-iscsi/deletevolume.json)
+    if [ "${response}" == "complete" ] ; then
+        # Volume Deleted.
+        clearvolumespec "${VOLUMENAME}"
+        echo 1
+    else
+        # Error while deleting volume.
+        echo 0
+    fi
+}
+
+domount() {
+    #TBD Validate that the required parameters have been obtained.
+
+    MNTPATH="$1"
+    DEBUGIN=$(echo "$2" | jq -r '.debug')
+    if [ "${DEBUGIN}" == "1" ] ; then
+        OEBSDEBUG=true
+    fi
+    debug "domount $1 $2"
+
+
+    VOLUME_SRC=$(echo "$2" | jq -r '.source')
+    FSTYPE=$(echo "$2" | jq -r '.["kubernetes.io/fsType"]')
+    MOUNT_OPTIONS=$(echo "$2" | jq -r '.mountOptions')
+    OPENEBS_API_URL=$(echo "$2" | jq -r '.openebsApiUrl')
+    VOLUMENAME=$(echo "$2" | jq -r '.name')
+    SIZE=$(echo "$2" | jq -r '.size')
+
+    # Print logs
+    debug "domount Mount Path is : $MNTPATH"
+    debug "domount Volume Source is : $VOLUME_SRC"
+    debug "domount FS Type is : $FSTYPE"
+    debug "domount Mount Options is : $MOUNT_OPTIONS"
+    debug "domount OpenEBS API URL: $OPENEBS_API_URL"
+    debug "domount Volume Name: $VOLUMENAME"
+    debug "domount Volume Size: $SIZE"
+
+    if [ $(ismounted) == 1 ] ; then
+        log "{\"status\": \"Success\"}"
+        debug "domount volume is already mounted"
+        exit 0
+    fi
+
+    status=$(checkvolumeexists "${VOLUMENAME}" "${OPENEBS_API_URL}")
+    if [ "${status}" -eq 0 ] ; then
+        # Volume doesn't exist, create Volume
+        debug "domount create a new volume at $OPENEBS_API_URL"
+        createvolume "${VOLUMENAME}" "$OPENEBS_API_URL" "${SIZE}"
+    fi
+
+    # Volume successfully created, get target portal and iqn values.
+    # TBD - Add validation to check that the specs exist
+    # TBD - Add validation to handle multiple volume creation
+    data=($(cat "/tmp/logs/openebs-iscsi/specs.txt"))
+    i=0
+    for t in "${data[@]}"
+    do
+        declare "var$i"=$t
+        i=$((i+1))
+    done
+    targetportal="${var0}";
+    iqn="${var1}";
+
+    #TBD 
+    debug "domount volume at $targetportal and $iqn"
+    debug $(sudo iscsiadm -m discovery -t st -p $targetportal 2>&1)
+    debug $(sudo iscsiadm -m node -l -T $iqn -p $targetportal 2>&1)
+    devx=$(sudo iscsiadm -m session -P 3 |grep -i "Attached scsi disk" | awk '{print $4}')
+    debug "domount - mounted iscsi device /dev/$devx as ${MNTPATH}" 
+    sudo mkdir -p ${MNTPATH}
+    debug $(sudo mkfs.ext4 -F /dev/$devx)
+    sudo mount -t ext4 /dev/$devx ${MNTPATH}
+
+    if [ $? -ne 0 ]; then
+        2>&1
+        err '{ "status": "Failure", "message": "Failed to mount device '${MNTPATH}' , volume_src: '${devx}'"}'
+        exit 1
+    fi
+    log '{"status": "Success"}'
+    exit 0
+}
+
+unmount() {
+    MNTPATH=$1
+    if [ $(ismounted) -eq 0 ] ; then
+      log "{\"status\": \"Success\"}"
+      exit 0
+    fi
+
+    umount ${MNTPATH} &> /dev/null
+    if [ $? -ne 0 ]; then
+      err "{ \"status\": \"Failed\", \"message\": \"Failed to unmount volume at ${MNTPATH}\"}"                exit 1
+    fi
+    log '{"status": "Success"}'
+    exit 0
+}
+
+getvolumename() {
+    SOURCE=$(echo $2 | jq -r '.source')
+    MOUNT_OPTIONS=$(echo $2 | jq -r '.mountOptions')
+    log "{\"status\": \"Success\", \"volumeName\": \"${SOURCE}/${MOUNT_OPTIONS}\"}"
+    exit 0
+}
+
+op=$1
+
+if [ "$op" = "init" ]; then
+    log '{"status": "Success"}'
+    exit 0
+fi
+
+if [ $# -lt 2 ]; then
+    usage
+fi
+
+shift
+
+case "$op" in
+    mount)
+        domount $*
+        ;;
+    unmount)
+        unmount $*
+        ;;
+    getvolumename)
+        getvolumename $*
+        ;;
+    *)
+
+err "{ \"status\": \"Not supported\" }"
+exit 1
+
+esac
+
+exit 1;

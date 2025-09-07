@@ -1,0 +1,940 @@
+"hash","message","parents","is_merge","modified_files"
+"dd8fd14b8cff749d40adb5064b533b2fea3d5b6f","Added a test target in maekfile. Usage 'make test'. Will get you the compilation errors & unit test results.","c9c5fa9aecd6d636090b4be743c3608e5e09422e","0","Makefile"
+"9ff7e5429e146384e9d3e2a84cfed5d082eb20d7","Removed un-necessary code & corrected the errorneous ones","1f1350b91ba4d8fe4c1d8d6e22d7bcb51941e190","0","api/server/router/vsm/vsm_routes.go;client/client_test.go;client/info_test.go;client/interface_experimental.go;client/request_test.go;client/vsm_create.go;daemon/config_test.go;daemon/vsm.go"
+"d6ddbd7cd09afa22045e7abdfadd1d93c9651d5d","Fix error with VSM response parsing","c760eb3ef6005574a176853c2a2a9e2814973f98","0","api/client/vsm/create.go"
+"599d0cbd174566093d7fc6c055dd51c00bd0c09d","Fix for sending the create vsm request to server","bb5859bc702d495bad9be118042de64da168c381","0","api/client/vsm/create.go;api/server/router/vsm/vsm_routes.go;client/vsm_create.go"
+"dab6cf6d981b5bdef7b268099abfd29e77070cc5","Error handling in make install when an existing daemon is running","8407e8689a1d73c6f931b2ef128593593208f30b","0","Makefile"
+"ec9e79fcd12e04a376b99a5d6c83c939442f1ac5","Modularized the install target to various sub targets with error handling","838a2024ffc74380b1041e683a5a4928a7f142e8","0","Makefile"
+"c90f9f2eb78b46b940ba67c265db8e0c18a982c3","Modularized the makefile w.r.t install, corrected the clean option.","608ff64c5243e23e0da90e5774fba61f946fe0ef","0","Makefile"
+"4d1b4fa25f22ae626638201a344eeb32f9ee9276","CPU hog fix due to journald","d1c70ed7c6e0561226eef4376385d982601d90b5","0","etc/openebs/make/vsm_create"
+"59643fde35b986c324e3f9d183d8893c5c8324c9","Fixing Docker pull badge count","b5a23049266628b2ffee501a99204e09486940fe","0","README.md"
+"71b4b4d7a63f9ce27eadcad3c55b2c93f1d02b7b","Fix for Issue #6:Automate the Kubernetes Cluster Setup using Vagrant
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","848633463af5e9e5982e5ba019d092a351135aca","0","k8s-demo/Vagrantfile"
+"301a11132ce8a532ef5fe316bd058c477d722b69","Fix for Issue #6:Automate the Kubernetes Cluster Setup using Vagrant
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","71b4b4d7a63f9ce27eadcad3c55b2c93f1d02b7b","0","k8s-demo/Vagrantfile"
+"62d0318078a89488c9ccf414011fc4db6b7e1647","Merge pull request #7 from openebs/epowell101-patch-1","848633463af5e9e5982e5ba019d092a351135aca;f2625e0dd254c224a169db7ac1a322c1f08b4c94","1",""
+"50aea227da57244edb95169c3490ca09f3e862ae","Merge pull request #8 from yudaykiran/Issue-#6---K8s-cluster-setup-automation
+
+Fix for Issue #6:Automate the Kubernetes Cluster Setup using Vagrant","62d0318078a89488c9ccf414011fc4db6b7e1647;301a11132ce8a532ef5fe316bd058c477d722b69","1",""
+"e8b381d7f134eae8a8b85ada01949371930e7729","Fixing Typo","50aea227da57244edb95169c3490ca09f3e862ae","0","k8s-demo/Vagrantfile"
+"b58910a71fb18c122bac3b83f1ed8167fbed8a6a","Updated a typo","50aea227da57244edb95169c3490ca09f3e862ae","0","k8s-demo/Vagrantfile"
+"14f1616ee3c4b8df79214ad5bb9a3f4771339ffc","Merge pull request #9 from yudaykiran/Issue-#6---K8s-cluster-setup-automation
+
+Issue #6   k8s cluster setup automation","60a7a4332aa59cd37346fc4c492e71972f0f6832;6145acf42bfe3f12386c59af0b3a1fd7c9f91e4d","1",""
+"364c77aae4c46d0bd14fa6771a9b2b4b1985db26","fixing permission issue of  synced-cache-folder
+
+The user who should be the owner of this synced folder","14f1616ee3c4b8df79214ad5bb9a3f4771339ffc","0","k8s-demo/Vagrantfile"
+"b0700efaa5697b0202266017a3864830966818af","Fixes the Issue #11: Automate the installation of the OpenEBSMaster and Host alongside the K8s","6145acf42bfe3f12386c59af0b3a1fd7c9f91e4d","0","k8s-demo/Vagrantfile"
+"2d595f07c19407979437f7d358f376fb7dec1b16","Merge branch 'master' into Issue-#11---K8s-and-Maya-cluster-automation","b0700efaa5697b0202266017a3864830966818af;364c77aae4c46d0bd14fa6771a9b2b4b1985db26","1",""
+"d6630a665996dbc8570e3bdf9bca71468e77feb7","Merge pull request #12 from yudaykiran/Issue-#11---K8s-and-Maya-cluster-automation
+
+Fixes the Issue #11: Automate the installation of the OpenEBS Master and Host alongside K8s.","364c77aae4c46d0bd14fa6771a9b2b4b1985db26;2d595f07c19407979437f7d358f376fb7dec1b16","1",""
+"3e4e65a8997351dc4e4eb37d661257f93d730eab","Merge branch 'Issue-#11---K8s-and-Maya-cluster-automation' of https://github.com/yudaykiran/openebs into Issue-#11---K8s-and-Maya-cluster-automation","ee054ebb74ba721f3b93d0be7122c031d81384ad;2d595f07c19407979437f7d358f376fb7dec1b16","1",""
+"25fac2473d97191345db0c0a9fd7617ab526d8fd","Merge pull request #21 from yudaykiran/Issue-#11---K8s-and-Maya-cluster-automation
+
+Issue #11   k8s and maya cluster automation","7624b8e3e5863e0b1619de7552e36de62234d8b8;37eeaa77afeaa1eab8ebaa9a5c868b673364a6f4","1",""
+"5873e0d6f4d11dca2dc2f7c1ef4dcde818c15b41","Fixes the Issue #26. Automating the kube-proxy patch.","119e8743cfaf7ca50377590ed7e3975b36131b42","0","k8s-demo/Vagrantfile"
+"c85a1b80d5e2330c79193c1e7e765b09ec44dd7f","Merge pull request #31 from yudaykiran/master
+
+Fixes the Issue #26. Automating the kube-proxy patch.","119e8743cfaf7ca50377590ed7e3975b36131b42;5873e0d6f4d11dca2dc2f7c1ef4dcde818c15b41","1",""
+"e70fcf42672c8edac8fa68859d55d8fa05a530bc","Fix spelling","c85a1b80d5e2330c79193c1e7e765b09ec44dd7f","0","k8s-demo/tutorial-ubuntu1604-vagrant.md"
+"ca5566bd052a90249b5e0801f04090f9ade9b77c","Merge pull request #44 from raghavarora16/master
+
+Moving from md format to rst, to better integrate with readthedocs theme. Fixes the issue #13","9a507f20e7ea53cee1e6526d29fbd41421f5ba02;cb9c4ff1c3030f094f8b42871ad6e1fdf63f7d73","1",""
+"e3473cee243c24c3a8a090665da8ab36108be447","Correct the spelling for OpenEBS","036c8fc1047feeb70ec682420285f1ff07728489","0","documentation/source/index.rst"
+"6ee32fa71f154f476d506441b531c44e79768457","The changes to the yaml, fixes the issue #17","e3473cee243c24c3a8a090665da8ab36108be447","0","k8s-demo/demo-mysql-iscsi.yaml"
+"313bd92dcf0a6720e576b1d45d588aeb6e29003c","Merge pull request #51 from yudaykiran/master
+
+The changes to the yaml, fixes the issue #17","5e8caad3d20cfb2f4f094cc8af46f49bd3366069;6ee32fa71f154f476d506441b531c44e79768457","1",""
+"8071d3b586804fc365934bb5449b3242ad8aced2","A new scripts folder is added with script to set up Kubernetes master. More scripts will be added to the folder to automate the setup process of Kubernetes and OpenEBS. This fix is part of a series of commits to fix the issue #42","e8ffc00e03d4d174f06e840cbf83dab8bb56a53f","0","k8s-demo/scripts/setup_k8s_master.sh"
+"ffbc2dffd920a9887e8613425c601131da07954c","The script file for creating Kubernetes Minions.fix for issue #42
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","cde7bc115037b72cf9196f85039061f67450fd20","0","k8s-demo/scripts/setup_k8s_host.sh"
+"3831a94ee0185383c2674569ec3caf1db3f4dd8c","The script files for creating OpenEBS master and OpenEBS host. Fixes the issue #42
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","b4a1cd7620f643a2bbb72e9760b88527ffaad61c","0","k8s-demo/scripts/setup_omm.sh;k8s-demo/scripts/setup_osh.sh"
+"16bbe91f4dc922b3c036846416bfd5723976e3ca","Adding necessary documentation files for the steps needed to setup Kubernetes and OpenEBS using the script files. This is related to issue #60
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","63f85682b37bf0decd9672782490a3967e6557b2","0","k8s-demo/scripts/README.md;k8s-demo/scripts/setup-passwordless-ssh.md"
+"f86f2bad32607e24d7337a6698405e4203292441","Fixing URL paths.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","16bbe91f4dc922b3c036846416bfd5723976e3ca","0","k8s-demo/scripts/README.md"
+"06698952bcdc29ade0d3be1cb86a96ccbd8a9fbf","Fix the name references","f52bda832d4390d9edfd2e4288db880458a165f2","0","k8s/demo/Vagrantfile"
+"370aa66f05fa116df1a0540db4353e15659f453e","Corrected the commands after restructuring","76a034d8e4c93480287e3aaad733364fc0e3616c","0","k8s/dedicated/README.md"
+"df6f065b071aefdd8213d3b02f0a9c815f6fd884","update issue reporting guidelines","672c62c69f9fda1d01f4037ae594a47566f97c72","0","CONTRIBUTING.md"
+"e493e84d0cdc349e61a7c12d16011dbb91bd55c4","Rename file and fix RST formatting
+
+Signed-off-by: Harsh Vardhan <harsh59v@gmail.com>","df6f065b071aefdd8213d3b02f0a9c815f6fd884","0","documentation/Prepare_your_system.rst"
+"7c326190a59eced4ba6f12c5de15991b0fc4671a","Fix typo
+
+Signed-off-by: Harsh Vardhan <harsh59v@gmail.com>","e493e84d0cdc349e61a7c12d16011dbb91bd55c4","0","documentation/source/Prepare_your_system.rst;documentation/source/installations.rst"
+"ff08fc1ba183b618178fea8fb01fa708231d9244","Merge pull request #65 from vharsh/rename-fix
+
+Fix filename, typos, RST formatting.","6dee71c32377db82a960f757ec4d926732da6c1d;d91f53c8a1e32c466b2b27fd57cadcc6fda83271","1",""
+"9e44de965a436f3dfc8ca4838f2af47bfa049858","fix the typo - cargo -> kargo","1d4159f237f525527a090c2e5ad73f591ed29f05","0","k8s/demo/Vagrantfile"
+"4b0c8026ce97fb5379a178d860e8712473f64f60","Initial commit for openebs iscsi driver, based on FlexVolume.
+
+Pending issues:
+- Build jq from source and integrate it with the driver.","c14b2195d7a3626125c145e8d4f673d5a43428cc","0","k8s/lib/plugin/flexvolume/mount.yaml;k8s/lib/plugin/flexvolume/openebs-iscsi"
+"9b1aca0c1006ca3b43ab71518ace7162ebe57648","The commit contains code changes to the Vagrantfile to resolve the issue #62. Also the change includes bumping up the default maya version to 0.0.9
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","570c45bb78dea730402c0fd1c8bfa02880d04a89","0","k8s/demo/Vagrantfile"
+"05c03bd7cbc3fd50974f04186c447762bca534c5","Merge pull request #67 from yudaykiran/master
+
+The commit contains fixes for issue #62","570c45bb78dea730402c0fd1c8bfa02880d04a89;9b1aca0c1006ca3b43ab71518ace7162ebe57648","1",""
+"ca43c705b8cf509924d2d3e138a343f5c908214b","Changes:
+
+nginx-openebs-iscsi.yaml file:
+- Add debug parameter to enable/disable logs.
+
+openebs-iscsi file:
+- Change indentation to 4 spaces.
+- Add condition to check whether debug is enabled/disabled. Print logs if enabled.
+
+Pending:
+- To introduce shell linting tool to check various script related issues.","3f6c825dce510e3e52a826195473806e155dfed2","0","k8s/lib/plugin/flexvolume/nginx-openebs-iscsi.yaml;k8s/lib/plugin/flexvolume/openebs-iscsi"
+"c8a0285a615da52deeec0b104514b8e23daca761","Fix the errors with the Makefile.","5d87ba0b6c33718732b9f62add50b79c989b3a3c","0","Makefile;benchmarks/vdbench/buildscripts/package;benchmarks/vdbench/buildscripts/push;benchmarks/vdbench/buildscripts/version"
+"e4a6c0b419330fe2282ae96a5d1c6744226dcdef","Code Changes:
+------------
+
+1. Removed the code that creates a VM called ""default"".
+2. Kubernetes Master, OpenEBS Master and OpenEBS Storage now get installed through scripts.
+3. Added logic to check and validate the value assigned to OPENEBS_DEPLOY_MODE. Default it to DEDICATED in case of invalid input.
+4. Renamed DEPLOY_MODE to deploy_Mode to fix ruby warnings related to, constant overwrites.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","3ce5184e316ddbc433cabe263eb59b9809f32a43","0","k8s/demo/Vagrantfile"
+"29a76f448bbd853551e12312d192a2856b17a867","Fix formatting of headers","3ce5184e316ddbc433cabe263eb59b9809f32a43","0","contribute/design/README.md"
+"bba4e23b42716e531daa5078052bc576edb16e15","Merge pull request #69 from yudaykiran/master
+
+The commit contains fixes for issue #62","b887f216a4fcb85dc353879f32eb148b87b7487a;e4a6c0b419330fe2282ae96a5d1c6744226dcdef","1",""
+"c80fad2833b79d29c2cf00bc261cd2b873339f41","Fix the link for getting started","032b65c23de159eb29ea8b3e49afd9512dc7d439","0","README.md"
+"bcba3a9c63d39cd720ecbb6645177374d9f21cf9","Fix the tutorial link","c80fad2833b79d29c2cf00bc261cd2b873339f41","0","k8s/dedicated/README.md"
+"c2d7141865e897335535b38a19b5ccd4be34a422","Fix the slack image link","057c99f73561bc0c6c8af72765ee9f5f006f258f","0","README.md"
+"b0f05d82bc20e2030b5ad11efad5419bf9ec9bba","Fixes #33, pick the correct kubemaster ip","bfd8882459e0745d7b77fff88fd58e2b01f5438a","0","k8s/demo/Vagrantfile;k8s/demo/scripts/setup_k8s_host.sh;k8s/demo/scripts/setup_k8s_master.sh;k8s/demo/scripts/setup_omm.sh;k8s/demo/scripts/setup_osh.sh"
+"53389941edb19696505a75a629ac0fbab44a8f77","Fix the plugin to extract the volume name","384d35cb31fd1961966f25dc5901f033c21359a7","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"5bf00881412d816056f76f0601c287c714c9d328","redirect err to out, to avoid k8s json format errors","58900c20ec258f1e8b9e71f1146d594112458121","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"c332caed318866ca838be69a6102923f062c005d","Fix the volume spec generated by driver","5bf00881412d816056f76f0601c287c714c9d328","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"b4d30b0d3d29d52bb55d3cfa141383886505fdd4","Add timeout code to wait till the volume is provisioned on the node. (#75)
+
+Refactor the code to handle the case of delayed volume scheduling.","34e9459eb10d36698de849c6fa92e8f113c13a95","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"c28558a0f16a9958166101846d8d57af52c0f0e7","Fixing env for M-apiserver","0197554063cbc2d671a17d54b3754283793c91f5","0","k8s/demo/Vagrantfile"
+"a32bd5ca59c134402cb8c334110a77d2ef908f7f","Improvements in Kubernetes and Maya setup process for slow networks. Fix for issue #76.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","74bfd0db2c5a80a789a09011b5cd2343a48ab563","0","k8s/demo/Vagrantfile"
+"c8b79cf2b5ac90560a7de5885e27fbe84f2bedf3","Improvements in Kubernetes and Maya setup process for slow networks. Fix for issue #76. (#79)
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","e0777b930de21d9da7a9fb83a00b60b258480a59","0","k8s/demo/Vagrantfile"
+"13cf54c25b276f7482b555ebd5d376f0cadcbf94","Add validation to check whether required parameters have been obtained and are in correct format. (#77)
+
+* Changes:
+- Add validation to check whether required parameters have been obtained.
+- Check whether parameters are obtained in required format.
+- Check whether specs file exists.
+
+* Changes:
+- Change exit code in case of errors.
+- Use err method to print errors.
+- Introduce a unique volume name parameter to create volumes with unique names.
+- Handles situation when users simultaneously create volumes with same name.","ee24bd14ff2cc90f2b675b8987a04692c26bae1a","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"da91da872887d18df081d953d6c631dfab680b6d","In term fix to clear the pkg lock","82d97a6715be9e9bb0fe37e515978107f6377c8e","0","k8s/demo/Vagrantfile"
+"9c793a4c394427a8b2275c38e1cf9b65720402c6","The scripts required for the boxes to be configured with OpenEBS and Kubernetes. Fixes the issue #80
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","a32bd5ca59c134402cb8c334110a77d2ef908f7f;da91da872887d18df081d953d6c631dfab680b6d","1",""
+"f22e2176c64d55a33171296fd213ad6f769994c6","Merge pull request #81 from yudaykiran/master
+
+Scripts to configure OpenEBS and Kubernetes. Fix for issue #80.","da91da872887d18df081d953d6c631dfab680b6d;9c793a4c394427a8b2275c38e1cf9b65720402c6","1",""
+"b59514fb54cdad10c434a75953773695036a283a","Scripts for creating new vagrant boxes. (#82)
+
+This is part of the fix for the issue #76 
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","f22e2176c64d55a33171296fd213ad6f769994c6","0","k8s/lib/vagrant/Vagrantfile;k8s/lib/vagrant/boxes/k8s/prepare_k8s.sh;k8s/lib/vagrant/boxes/openebs/prepare_openebs.sh"
+"5674dc6756ef1b05216dc8c944b8a0e04021bebb","Adding fix for the dpkg issue that causes OpenEBS Maya Master from creating. Fix for issue #83. Updated the Vagrantfile to create cloudimage logs specific to boxes being used.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","da84b9f82db060ebdde348c321064a914cdb392f","0","k8s/demo/Vagrantfile;k8s/lib/vagrant/Vagrantfile;k8s/lib/vagrant/boxes/k8s/cleanup_k8s.sh;k8s/lib/vagrant/boxes/openebs/cleanup_openebs.sh"
+"e2170e315322108c788804996f8275f7a43c64df","Merge pull request #85 from yudaykiran/master
+
+Fixes issue #83 and also contains updates to Vagrantfile to create seperate log files for boxes.","da84b9f82db060ebdde348c321064a914cdb392f;5674dc6756ef1b05216dc8c944b8a0e04021bebb","1",""
+"f34a76c7636f4c3eea34890159d3a59a77bb2ff7","Update with correct k8s/folder in instructions","4791b419e1eea6b782c18d8d4fc4780ef43dd6c0","0","k8s/dedicated/tutorial-ubuntu1604-vagrant.md"
+"2529950623fe36d8a2e1f628c1cbb2f492e914dd","fix errors resulting in flexvolume status parsing","312bf91347c34f5690087089129d517f5d2ddf29","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"8984d01df295ba42e4dfcd07ee0f172bdd85307b","Merge pull request #90 from deepakjayaprakash/patch-1
+
+Website static images","b5680da9ba0c5751a15f57d99a177fe2393f2786;d21ccac646b1a801e61e549d02a0dbf042005ca6","1",""
+"17ccb3f6bf98571830656ba990d018e00af72f6d","Fix link to developer-certificate-of-origin","6fbc15433aa14d793a3989d560a7f623e363f680","0","CONTRIBUTING.md"
+"9584b1535f5659a6f20db20ffcf232f1f2c3cc68","Fix link to developer-certificate-of-origin","17ccb3f6bf98571830656ba990d018e00af72f6d","0","CONTRIBUTING.md"
+"e0f07a1908f4e0da6f3275d50d94e6da660a22a4","Ansible based CI framework for OpenEBS. Fixes issue #104
+* PR-#104 - Description: Create an Ansible project for automating Continuous Integration
+----------------------------------------------------------------------------------------
+
+1. Why is this change necessary?
+
+- Currently after each build process, we do not have a mechanism of validating the user
+  changes unless the binaries are manually downloaded and deployed on a clean machine
+
+- Considering that not all use cases are covered by the developer when unit tests are run
+  it is necessary to have an automated sanity & regression suite which can be run to check
+  stability with a quick turnaround time.
+
+2. How does this change address the issue?
+
+- These change attempts to provide the building-blocks of an end-to-end CI-CD framework
+  based on Ansible to achieve the above
+
+3. What side effects does this change have?
+
+- This is a test-automation suite and will not impact the product itself","f545e5f374765f3e30c6b04ecdda14e4b07d4e80","0","e2e/ansible/README.md;e2e/ansible/Vagrantfile;e2e/ansible/ansible.cfg;e2e/ansible/ci.yml;e2e/ansible/files/generate-inventory.py;e2e/ansible/files/utils.py;e2e/ansible/files/utils.pyc;e2e/ansible/inventory/group_vars/all.yml;e2e/ansible/inventory/hosts;e2e/ansible/inventory/machines.in;e2e/ansible/playbooks/test-fio.yml;e2e/ansible/plugins/callback/openebs.py;e2e/ansible/pre-requisites.yml;e2e/ansible/roles/cleanup/defaults/main.yml;e2e/ansible/roles/cleanup/tasks/main.yml;e2e/ansible/roles/common/defaults/main.yml;e2e/ansible/roles/common/meta/main.yml;e2e/ansible/roles/common/tasks/main.yml;e2e/ansible/roles/fio/defaults/main.yml;e2e/ansible/roles/fio/tasks/main.yml;e2e/ansible/roles/hosts/meta/main.yml;e2e/ansible/roles/hosts/tasks/main.yml;e2e/ansible/roles/inventory/defaults/main.yml;e2e/ansible/roles/inventory/meta/main.yml;e2e/ansible/roles/inventory/tasks/main.yml;e2e/ansible/roles/localhost/defaults/main.yml;e2e/ansible/roles/localhost/tasks/main.yml;e2e/ansible/roles/master/defaults/main.yml;e2e/ansible/roles/master/handlers/main.yml;e2e/ansible/roles/master/meta/main.yml;e2e/ansible/roles/master/tasks/main.yml;e2e/ansible/roles/prerequisites/defaults/main.yml;e2e/ansible/roles/prerequisites/tasks/main.yml;e2e/ansible/roles/vagrant/defaults/main.yml;e2e/ansible/roles/vagrant/meta/main.yml;e2e/ansible/roles/vagrant/tasks/main.yml;e2e/ansible/roles/volume/defaults/main.yml;e2e/ansible/roles/volume/tasks/main.yml;e2e/ansible/run-tests.yml;e2e/ansible/setup-openebs.yml"
+"bdc6f0f3f92fc400ef768709d9df314834f01c07","Merge pull request #106 from ksatchit/master
+
+Ansible based CI framework for OpenEBS. Fixes issue #104","f545e5f374765f3e30c6b04ecdda14e4b07d4e80;e0f07a1908f4e0da6f3275d50d94e6da660a22a4","1",""
+"fd8f49608765d3da3e65bbcbe2870379b8708c45","Manual merge of PR#92 - improve error handling","21bae9a2e82756e2140e1901ba78a4c5ceb32339","0","k8s/lib/plugin/flexvolume/openebs-iscsi"
+"35f2d7e956a0749d7ba6ffeba932fabcd6420531","Fix for kubeadm init, dns issue - kubeadm/issues/226","fd8f49608765d3da3e65bbcbe2870379b8708c45","0","k8s/lib/vagrant/Vagrantfile;k8s/lib/vagrant/boxes/ubuntu-xenial/prepare_network.sh"
+"1fb1eca730cc69f0dadcff58a97531adcf712cb4","Fix the formatting with code block.","0e91951361a14b96d6a8c62c8635e46476afbd1a","0","k8s/lib/vagrant/test/k8s/1.6/README.md"
+"628489b888c7a04d165ac0ba946ba1c814dfcc35","Description: Modifications and updates in k8s-localhost role
+
+------------------------------------------------------------
+- Created an alias list in defaults/main.yml for the k8s .deb packages
+  to rename downloaded packages to shorter names
+
+- Moved weave template .yaml file into /roles/k8s-master/files instead
+  of /roles/kubernetes/templates
+
+- Removed ""sudo"" keywords while performing docker save,used become=true
+
+- Resolved ansible's warning about using jinja delimiters in conditional
+  statements ('when', 'until') in docker pull tasks via pythonic approach
+
+- Removed tags","454a6d6822bbf0260bb1209d798e9419a92fcec4","0","e2e/ansible/roles/k8s-localhost/defaults/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml"
+"63265570d273b80c253653a4d4da505438dc90a8","Merge branch 'master' of git://github.com/openebs/openebs
+
+Conflicts:
+	e2e/ansible/inventory/machines.in","f20b4022cebbd41ac4d2587e6ef80ed0576cf60f;d237a572aa598fbffe44feba5c60bbfdc49eb759","1",""
+"293acd510ebf3695ca88065bbc2cbc4de9312ad6","Description: PR-#104 Improvements to Ansible based CI framework
+----------------------------------------------------------------------------------------
+- Moved the openebs k8s iscsi-flexvol driver installation to k8s-hosts role from testcase
+
+- Added kubeadm reset task before performing kubeadm init in k8s-master role to avoid error
+  ""/var/lib/kubelet is not empty"" which cause kubeadm init command to fail
+
+- Added step to create 'files' folder inside k8s roles as part of k8s-localhost role before
+  placing the requisite images, files, scripts and templates in it
+
+- Added the test: ""mysql pod deployment on k8s cluster"" into run-tests.yml
+
+- Added the kubernetes setup tasks into setup-openebs.yml along
+
+- Cleaned up the comments in machines.in input file","53b4b6e9e908761fbfce9ac6e7d3c2564ef4e8a4","0","e2e/ansible/inventory/machines.in;e2e/ansible/playbooks/test-k8s-mysql-pod/test-k8s-mysql-pod-vars.yml;e2e/ansible/playbooks/test-k8s-mysql-pod/test-k8s-mysql-pod.yml;e2e/ansible/roles/k8s-hosts/defaults/main.yml;e2e/ansible/roles/k8s-hosts/tasks/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml;e2e/ansible/roles/k8s-master/tasks/main.yml;e2e/ansible/run-tests.yml;e2e/ansible/setup-openebs.yml"
+"8930b9423b1511e9bc8e313dd8adea26749c715c","Merge branch 'master' of git://github.com/openebs/openebs
+
+Conflicts:
+	e2e/ansible/roles/hosts/tasks/main.yml","408e8ac46fc597e4dda1e5a8f2159edbf412699a;436a3c4d4c598b120812888da691bba7fbde4e94","1",""
+"0b1774449c3e89d815b2b3e6f01b367bed24f2c2","PR #104: Improvements to Ansible based CI framework
+---------------------------------------------------
+
+- Implemented the k8s-cred script logic into ansible and removed its dependency from the list of items
+  to be downloaded from the git repository.
+- Revisiting permission escalations for package installations, command and file operations and adding become
+  as true only at the required places.
+- Added code to change the owner for the files folder to the current user, so that the copy module will not fail
+  even if any file in those folders has a root permission only.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","864768d8de964c2f0259cc515f12b6a0158d29fd","0","e2e/ansible/roles/k8s-hosts/tasks/main.yml;e2e/ansible/roles/k8s-localhost/defaults/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml;e2e/ansible/roles/k8s-master/defaults/main.yml;e2e/ansible/roles/k8s-master/tasks/main.yml"
+"787499e9d0a9c8513f2dc3de9ccd33810b5dcda1","fix the jupyter ui port to 32424","a16e3de8bbcf5dc7336ec0c520aefa03e3ce7ef3","0","k8s/demo/jupyter/demo-jupyter-openebs.yaml"
+"e4b5ece33f278c18612210e972689e5d30d32569","PR# 104 Improvements to Ansible based CI framework
+------------------------------------------------------------------
+- Moved the files which were specific to inventory & iometer roles
+  into a 'files' folder of the respective roles
+
+- Updated the inventory role defaults/main.yml, tasks/main.yml &
+  iometer role tasks.main.yml to consume files from {{role_path}}
+
+- Modified the generate-inventory python script. Changes include :
+
+  - Handling exceptions at relevant places
+
+  - Validation of the machines.in input file for inventory generation
+
+     - Check for field length in each line
+     - Validate the IPV4 addresses provided
+     - Check the availability of environment variables
+     - Hostcode validation is available from previous commits
+
+  - Creation of a separate module/utils file for passwordless SSH
+    setup. This will aid standalone execution of a passwordless SSH
+    setup process.
+
+  - Addition of a passwordless SSH optional switch --passwordless
+    which takes values True/False. Running the script with this
+    switch set to True will cause skip addition of ansible_ssh_password
+    hostvar in the inventory hosts file. Default value is False.
+
+  - Addition of comment blocks in generate-inventory.py and passwordless.py
+    to provide purpose and run-instructions.
+
+- Modified the run-iometer-demo playbook to remove section where Dockerfile
+  path was being sent as an extra var/args.
+
+- Updated the openebs-on-premise-deployment-guide.md's prerequisites
+  section to add instructions about env variable setup
+
+- Updated README.md for ansible roles to reflect changes in inventory
+  generation","787499e9d0a9c8513f2dc3de9ccd33810b5dcda1","0","e2e/ansible/files/README.md;e2e/ansible/files/generate-inventory.py;e2e/ansible/files/utils.pyc;e2e/ansible/openebs-on-premise-deployment-guide.md;e2e/ansible/roles/README.md;e2e/ansible/roles/inventory/defaults/main.yml;e2e/ansible/roles/inventory/files/generate-inventory.py;e2e/ansible/roles/inventory/files/passwordless.py;e2e/ansible/roles/inventory/files/utils.py;e2e/ansible/roles/inventory/tasks/main.yml;e2e/ansible/roles/iometer/files/Dockerfile;e2e/ansible/roles/iometer/files/dynamo;e2e/ansible/roles/iometer/tasks/main.yml;e2e/ansible/run-iometer-demo.yml"
+"66a49d2ee9b244087fa274308ba8a5c88f4f2489","Merge pull request #140 from openebs/epowell101-patch-2
+
+Update README.md","86b7f138647ae3c72c954d4294e739247e147d49;c3627f6c2145b4e94e55bfb859e52327be87d2e5","1",""
+"efa78db192d49d76fe2e313235afef6b930c0601","PR#104 Improvements to Ansible based CI framework
+-----------------------------------------------------------
+- Added privilege escalation (become: true) for tasks using
+  the ansible pip module as the workaround for segmentation
+  faults seen during the pip installation (Refer Issue #143)
+
+- For non-root users, the above modification necessitates
+  providing the sudo password for localhost while installing
+  dependencies in the inventory role - note that this is executed
+  as part of the pre-requisites playbook which generates the
+  ansible hosts file itself and is the first step in the openEBS
+  CI setup/deployment.
+
+  A host_vars dir is added in the inventory to hold localhost
+  vars by default, mainly the sudo password in a localhost.yml
+  to facilitate the execution of the inventory generation role
+
+- Updated the tasks/main.yml in the inventory role to perform
+  a source of the .profile in the same task as the one in which
+  generate_inventory python script is being called - instead
+  of performing a source in a separate task. This is necessary
+  as ansible spawns a new SSH session for execution of each task
+  and the env variables may sometimes not persist across sessions","401c20783b3ea01eab5d8b4dcfa2654694e0d0f6","0","e2e/ansible/inventory/host_vars/localhost.yml;e2e/ansible/roles/inventory/tasks/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml;e2e/ansible/roles/prerequisites/tasks/main.yml"
+"93df35a29a832ada6c493c9ad791c7274323bd1f","PR#104 Improvements to Ansible based CI framework
+---------------------------------------------------------------
+- Added a new test playbook with associated vars, prerequisites,
+  and cleanup playbooks for deploying a postgresql cluster with
+  openebs storage on the K8S cluster. The playbook makes use of
+  configuration templates and scripts provided by CrunchyData for
+  deployment of postgres statefulset on K8s
+
+  The test playbook:
+
+  - Performs an svn export of the crunchy-postgres folder from
+    k8s/demo in openebs repo
+  - Applies user defined storage volume size in the .json template
+  - Run the setup script
+  - Verifies successful deployment of the statefulset and availability
+    of the postgre-master and replica services in the K8S cluster
+
+- Updated the run-hyperconverged-tests playbook to include the
+  jupyter and crunchy-postgres usecases
+
+- Updated the tasks/main.yml in the k8s-openebs-operator role to
+  include a missing step to download the openebs-storageclasses yaml
+  file
+
+- Updated the run-iometer-demo playbook to reflect the new playbook
+  path inside the dedicated folder
+
+- Fixed a typo in the openebs-on-premise-deployment-guide","b9983ac5f438723c4e76b65ada114afd0df69c59","0","e2e/ansible/openebs-on-premise-deployment-guide.md;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-cleanup.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-prerequisites.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-vars.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg.yml;e2e/ansible/roles/k8s-openebs-operator/tasks/main.yml;e2e/ansible/run-hyperconverged-tests.yml;e2e/ansible/run-iometer-demo.yml"
+"2ab945fdebb764d90cb32be1bf64eaa5029015ba","PR#104 Improvements to Ansible based CI framework
+---------------------------------------------------------------------
+- Converted the pre-requisites and cleanup playbooks in the tests
+  to task files which are then included in the main application
+  test playbook
+
+  This was done to facilitate use of 'Ansible blocks' error-handling
+  feature. This feature allows a set of tasks to be grouped under a
+  'block', failure in any of which causes the control to jump to a
+  'rescue section' followed by a default section called 'always' which
+  will be executed everytime. This is analogous to the try-except-finally
+  paradigm in python/other languages.
+
+  The test playbooks were modified to inlcude blocks in order to be able
+  to set ""Pass"" and ""Fail"" flags for a test excecution and report/notify
+  it (either to a results file OR a slack channel etc..,)
+
+  However, ansible-blocks can include tasks/task-files alone and not
+  roles and playbook includes.
+
+- Introduced slack-integration to report test results to a channel.
+  The always section in test playbooks (see above point) currently
+  performs a test result notification. This needs a $SLACK_TOKEN to be
+  setup as env variable.
+
+- Updated global variable file all.yml to include a control variable
+  for slack notification
+
+- Updated the run-dedicated-tests and run-hyperconverged-tests to include
+  a single test playbook instead of prereq/test/cleanup.
+
+  Note: The said changes have not been made for fio test as it uses roles.
+  They will be converted to task files soon
+
+- Updated the tasks/main.yml in k8s-openebs-cleanup role to ensure neither
+  of maya-apiserver OR openebs-provisioner are running post cleanup (replaced
+  'and' operator with 'or' operator)
+
+- Updated the openebs-deployment-guide to reflect details of the slack_notify
+  switch","8f622e56855efccb50f8adb4f64e42e834d3ae00","0","e2e/ansible/inventory/group_vars/all.yml;e2e/ansible/openebs-on-premise-deployment-guide.md;e2e/ansible/playbooks/dedicated/test-k8s-mysql-pod/k8s-mysql-pod-cleanup.yml;e2e/ansible/playbooks/dedicated/test-k8s-mysql-pod/k8s-mysql-pod-prerequisites.yml;e2e/ansible/playbooks/dedicated/test-k8s-mysql-pod/k8s-mysql-pod-vars.yml;e2e/ansible/playbooks/dedicated/test-k8s-mysql-pod/k8s-mysql-pod.yml;e2e/ansible/playbooks/dedicated/test-k8s-percona-mysql-pod/k8s-percona-pod-cleanup.yml;e2e/ansible/playbooks/dedicated/test-k8s-percona-mysql-pod/k8s-percona-pod-prerequisites.yml;e2e/ansible/playbooks/dedicated/test-k8s-percona-mysql-pod/k8s-percona-pod-vars.yml;e2e/ansible/playbooks/dedicated/test-k8s-percona-mysql-pod/k8s-percona-pod.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-cleanup.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-prerequisites.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-vars.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-jupyter-server-pod/k8s-jupyter-pod-cleanup.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-jupyter-server-pod/k8s-jupyter-pod-vars.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-jupyter-server-pod/k8s-jupyter-pod.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-percona-mysql-pod/k8s-percona-pod-cleanup.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-percona-mysql-pod/k8s-percona-pod-prerequisites.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-percona-mysql-pod/k8s-percona-pod-vars.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-percona-mysql-pod/k8s-percona-pod.yml;e2e/ansible/roles/k8s-openebs-cleanup/tasks/main.yml;e2e/ansible/run-dedicated-tests.yml;e2e/ansible/run-hyperconverged-tests.yml"
+"c76799d35ff93092a01d33b869a6d78b313f4170","Merge pull request #149 from ksatchit/master
+
+PR#104 Added testcase failure reporting and slack notification capabilities","8f622e56855efccb50f8adb4f64e42e834d3ae00;2ab945fdebb764d90cb32be1bf64eaa5029015ba","1",""
+"16dc075f2299882a30dd5e610ec33831c46cfd17","PR#104 Delegate subversion install step in crunchy-postgres test to kubermaster
+-------------------------------------------------------------------------------
+- The pre-requisites task yaml file for the crunchy-postgres test delegates
+  the subversion package install step to kubeminions, but it is actually needed
+  on the kubemaster
+
+- Test runs had svn pre-installed on the master machine which caused tests to
+  run. Fixing this issue as part of this commit","7d9923214171210e1a7da095ac0b7bbd669cb727","0","e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-prerequisites.yml"
+"8dea831ea2a874802a4c33874be2615c49c05d4b","PR#104 Reduce CI time by looking for downloaded files on test-harness machine
+-----------------------------------------------------------------------------
+- The k8s-localhost ansible role is used to prepare the test-harness box
+  for setting up a kubernetes cluster by creating some directories and placing
+  some files into them (these will be consumed by the k8s-master/host
+  ansible roles - which appear after the k8s-localhost role in the setup-kubernetes
+  playbook). This part of the playbook execution takes time because of docker
+  image download, bundling the images into tar, placing them in {{role_path}} of
+  k8s roles followed by the removal of these images in localhost.
+
+- This enhancement addresses the above problem by looking for the presence of
+  image tarfile for a given k8s version (which is now added as a global variable
+  in all.yml) in the fixed {{role_path}}/files location before performing the
+  above steps. This is achieved by grouping above tasks in a block with a when
+  conditional for imaghe tarfile
+
+- Updated the k8s-master and k8s-hosts defaults/main.yml to refer the image tarfile
+  with k8s/weave version","16dc075f2299882a30dd5e610ec33831c46cfd17","0","e2e/ansible/inventory/group_vars/all.yml;e2e/ansible/roles/k8s-hosts/defaults/main.yml;e2e/ansible/roles/k8s-localhost/defaults/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml;e2e/ansible/roles/k8s-master/defaults/main.yml"
+"64d6368289cefb64a721a3048cb7e73344dd279e","PR#104 Fix typos in kubernetes and k8s-master roles
+---------------------------------------------------
+- Changed typos in above roles","8dea831ea2a874802a4c33874be2615c49c05d4b","0","e2e/ansible/roles/k8s-master/defaults/main.yml;e2e/ansible/roles/kubernetes/defaults/main.yml"
+"f21fc1c91eb78247776271691884cab2a12db5e9","Merge pull request #154 from ksatchit/master
+
+PR#104 Reduce CI time by looking for downloaded files on test-harness & also fixes for issue #153","7d9923214171210e1a7da095ac0b7bbd669cb727;64d6368289cefb64a721a3048cb7e73344dd279e","1",""
+"935ceae1760a4e2575241746c3f509a040cc14bb","PR#104: K8s Box as VM for quick build and folder permission fixes.
+- The changes include addition of build type attributes called 'quick' and 'normal'.
+- The 'quick' build uses the vagrant box having k8s preinstalled.
+- The 'normal' build uses the version of the Kubernetes provided in the environment variable to install that specific version.
+- If no Kubernetes version is provided, it defaults to 1.6.3.
+- Fixed some permission issues during directory creation.
+- Updated the Vagrantfile templates to install python-minimal for ansible.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","f21fc1c91eb78247776271691884cab2a12db5e9","0","e2e/ansible/inventory/group_vars/all.yml;e2e/ansible/roles/k8s-hosts/tasks/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml;e2e/ansible/roles/k8s-master/tasks/main.yml;e2e/ansible/roles/kubernetes/tasks/main.yml;e2e/ansible/setup-env.yml;e2e/ansible/templates/dedicated/Vagrantfile.dedicated;e2e/ansible/templates/hyperconverged/Vagrantfile.hyperconverged"
+"f91216bd4e1df33e877abb7046f701421c83542e","Merge pull request #155 from yudaykiran/master
+
+PR#104: K8s Box as VM for quick build and folder permission fixes.","f21fc1c91eb78247776271691884cab2a12db5e9;935ceae1760a4e2575241746c3f509a040cc14bb","1",""
+"971d8013d940b87b84ae679496b50de5a5d106aa","Merge pull request #152 from rbg/patch-1
+
+Update README.md","6f3efcdd9dd65296fb9381293fb98f2e46cbb821;159637396ad25b172ed046b66a264a7a29182c84","1",""
+"eccdf16128cd936d42733f999cf8c07a15c78c40","updating with correct twitter id","d7b6e357d8ecd380d3db62708b5840bbe3441ba5","0","contribute/general/systemtap-and-go.pdf"
+"709f6264432670f03c15b44e4bc05f0c11d1ce3c","PR#104 - Create script to setup CI.
+PR#83 - More viable fix for ""Could not get lock /var/lib/dpkg/lock - open"" issue.
+
+The code changes include:
+- Create a script for setting up jenkins and related packages for CI.
+- Create a README.md document, which can be referred by anyone to setup the CI workstation.
+- Fix for ""Could not get lock /var/lib/dpkg/lock - open"" issue.
+- Make passwordless SSH as default for ansible as SSHPass seems to have issues with Vagrant VMs.
+- Move all jenkins workstation related scripts to e2e/jenkins.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","2e905759e0396f87ff8e9d43dcca8fc0b2864d9d","0","e2e/ansible/roles/inventory/tasks/main.yml;e2e/jenkins/README.md;e2e/jenkins/cron-file.txt;e2e/jenkins/git_monitor.sh;e2e/jenkins/git_update.sh;e2e/jenkins/setup-build-machine.sh;k8s/lib/vagrant/boxes/k8s/cleanup_k8s.sh;k8s/lib/vagrant/boxes/openebs/cleanup_openebs.sh;k8s/lib/vagrant/test/Vagrantfile"
+"2ac6b69ab9f12ffa63a8812781aeb30a220386ef","Customize the sphinx theme with openebs logo.  (#171)
+
+* add images for logo and favicon and update conf.py
+* include a place-holder css files (currently not used, since rtd hosting can't handle extra css)
+* change the layout of the documentation","8b14c9c38c8fdb0c65b16360da6d3a9d4f124e0d","0","documentation/source/_static/favicon.png;documentation/source/_static/logo-medium-size.png;documentation/source/_static/theme_overrides.css;documentation/source/conf.py;documentation/source/index.rst;documentation/source/install/Prepare_your_system.rst;documentation/source/install/index.rst;documentation/source/overview.rst"
+"8c79e8c64355bf9d2a68a97234e47a66d5fd93ab","Fix the condition check for erroring out.
+
+The condition must be checking for a status called 'Ready' rather than 'OK'.","5747114f985d8b9d6c469acf8fadf94aba79e2b0","0","e2e/ansible/roles/k8s-openebs-operator/tasks/main.yml"
+"8d1e9ac1b7704bc4db205a645606d003686dc496","Added support for running iSCSI compliance in CI via libiscsi test suite
+------------------------------------------------------------------------
+- Created playbook with associated task files (vars, prereq, cleanup),
+  scripts and input (test) data to run libiscsi test suite on the OpenEBS
+  storage volume as part of iSCSI compliance validation.
+
+  (See https://github.com/sahlberg/libiscsi/blob/master/README)
+
+- The playbook performs the following functions :
+
+  - Installs libiscsi on the kube minion (libiscsi-prerequisites.yml)
+  - Creates a persistent volume as iSCSI target (pvc.yml)
+  - Discovers the target and determines iqn via iscsi-ls (libiscsi.yml)
+  - Executes the tests using iscsi-test-cu suite against the target
+    (libiscsi.yml)from a test-suite list (run-tests.out)
+  - Places logs for each suite in libiscsi_suite_logs (libiscsi.yml)
+  - Parses the logs and generates test summary report SUMMARY.log and
+    displays total number of passed and failed tests. (parse.sh)
+  - Cleans-up the configuration (libiscsi-cleanup.yml)
+  - Notifies user about test run (libiscsi.yml)
+
+- In the libiscsi suite, tests related to removable device (USB) has
+  been omitted.","b89c6e01b4eb579c532d9343020d0308122dc211","0","e2e/ansible/playbooks/compliance/iscsi/libiscsi-cleanup.yml;e2e/ansible/playbooks/compliance/iscsi/libiscsi-prerequisites.yml;e2e/ansible/playbooks/compliance/iscsi/libiscsi-vars.yml;e2e/ansible/playbooks/compliance/iscsi/libiscsi.yml;e2e/ansible/playbooks/compliance/iscsi/parse.sh;e2e/ansible/playbooks/compliance/iscsi/run-tests.out;e2e/ansible/playbooks/compliance/iscsi/test-pvc.yaml"
+"2c9d68828cacfc8d920439ff5dae325c12ed3ebc","Fix for #198: Contains the code changes to generate a random name for s3 bucket.
+
+- The fix adheres to S3 bucket naming conventions.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","4d37e1ad56bdb16855e4afce4cd8043b0c5f3f99","0","e2e/terraform/oebs-cloud.sh"
+"3b7f049de9d4a585f818308024820f1ae9b3aef5","Merge pull request #199 from yudaykiran/master
+
+Fix for #198: Contains the code changes to generate a random unique name for AWS S3 bucket.","4d37e1ad56bdb16855e4afce4cd8043b0c5f3f99;8667d7ac1ecaf48cdb752c4ca58aa07fd1122e57","1",""
+"653f0872983a3de7af761233c1ba5f19ef29fd2c","Update index.rst
+
+Added the correct paths for install, troubleshooting and release notes","64154afba72d090c93317b931c00c8b781503980","0","documentation/source/index.rst"
+"4a724250e32e9d3fc88b43729a99c147cbb5adee","Update prerequisites.rst
+
+corrected image link","1f7c1ee8b2153840297a264b90831632a49b7b0d","0","documentation/source/install/prerequisites.rst"
+"5aef03f2e3839721b7ff6e7f43769957e1b56337","In ara setup role, create a custom plugins directory if not present
+-------------------------------------------------------------------
+
+- Fixed an issue in the ara role to make it more generic,i.e.,
+  added a step to create a custom plugin directory with ""callbacks""
+  folder if it is not already present
+
+ (It is available with OpenEBS but general ansible users may be using
+  default plugins)","1a103549d65a6e4d10fb34d42f7eca1cdd20f2ef","0","e2e/ansible/roles/ara/tasks/main.yml"
+"d6ae6169da8b36c19396d4deb45bbb372ba4c487","Fix typo in labels document","0afeefbca3ad312024a063e7fe6db77640d10b28","0","contribute/issues.md"
+"bea4579a84227636c8ed65eec26925d57c80a91b","Update the tag to refer to RC4
+
+Contains the fix for Issue #166","7a4ffd5d2f1c157e6551c2384649cf21b99dbd3e","0","k8s/openebs-operator.yaml"
+"f345fe83ab1cadca3825e7217e3484c43d3f7272","Resolve conflicts in docs# Conflicts:","6d01049db3cd82da71d6db4e08ae2aad555ea32e;6e362b997a79b72b1ec36587aff54d17a4d267c5","1",""
+"01e545bd6675af32494095a24ffd14904878c495","Resolve conflicts in docs","6d01049db3cd82da71d6db4e08ae2aad555ea32e;6e362b997a79b72b1ec36587aff54d17a4d267c5","1",""
+"60cc9a2cb47a1d49faacf8d352a5b68cf79c79ca","Fix merge conflicts in overview","aec2b3040cded76bdb3e2d1e688bba78c416d091","0","documentation/source/overview.rst"
+"1b02f2f61769a0f8e4ba53f0e8d7547e37763360","Fix the navigation titles in the overview section - #212
+
+Remove title from overview page in documentation
+Include <<TBD>> for items that are WIP","bea4579a84227636c8ed65eec26925d57c80a91b;60cc9a2cb47a1d49faacf8d352a5b68cf79c79ca","1",""
+"3d7e1b67717a3c7fb716250b0a0710e087f91caa","Fix the table intendation in labels list","5b3520662da18afbbd55c970e7382a39f065379b","0","contribute/issues.md"
+"33eb70c1aee4739d1308e5595e3e86c79c8399c0","Updated feedback comments (Amit/Kiran) with regards to Getting Started structure. Content issues will be tracked in separately created issues.
+
+Ref: #212","87f782a32d043d1d38ca0839f20808a5a633fde6","0","documentation/source/index.rst"
+"5ef3a6b9f30e22759a2debca1465a6b25d2d5213","Fix images display","33eb70c1aee4739d1308e5595e3e86c79c8399c0","0","documentation/source/getting_started/components_architecture.rst"
+"5b85415724ef60a5d61a874cd9eff434d632e3b6","Fix formatting for NOTE","bc2784213bf0ab1d7cde3026488d2793e0bf7524","0","contribute/issues.md"
+"e2c7ab2f11473a51b24947ed3348c171da437da8","Merge pull request #210 from satyamz/docs
+
+Initial draft for labels in issues/PRs","838b8189c1d3d943548a7679740f1e6d6b1955fd;5b85415724ef60a5d61a874cd9eff434d632e3b6","1",""
+"34ab1c5fecbbeee0f6b1c6558e269b069ec435ef","correct the errors with location for specs and scripts","b6557b99a063ada4095cf361d7b6b241b82ef6fb","0","k8s/lib/vagrant/boxes/k8s/prepare_k8s.sh"
+"84da90d103ad39a1d63d995c532712bf86e50c00","Fix the error with volume name to pvc name mapping","6acafc31d2142239f6baea279efb09fe96db900a","0","k8s/demo/specs/demo-fio-openebs.yaml"
+"f1387ddca2941ecc8985b5316bb355fb9deb9cf4","Include support for configuring kube-dashboard
+
+This also fixes an small issues with kubernetes version setting.","84da90d103ad39a1d63d995c532712bf86e50c00","0","k8s/lib/scripts/configure_k8s_dashboard.sh;k8s/lib/vagrant/Vagrantfile;k8s/lib/vagrant/boxes/k8s-dashboard/external/kubernetes-dashboard-1.6.3.yaml;k8s/lib/vagrant/boxes/k8s-dashboard/fetch_dashboard.sh;k8s/lib/vagrant/boxes/k8s/prepare_k8s.sh;k8s/lib/vagrant/create_vagrantbox.sh;k8s/lib/vagrant/test/k8s/Vagrantfile"
+"af72776063910f7e48bc35d640182d3ab704b665","Setup kube-proxy in user-mode networking
+Fixes #302
+
+As part of the recent upgrades, the changes (PR #295) to set the
+kube-proxy in user mode were reverted. As it turns out, the issue
+of weave pods getting stuck in CrashLoopBackOff appears intermittently
+and on restarts of the kubeminion nodes.
+
+Reverting back the changes that removed setting kube-proxy in
+user-mode","7d422cd4c608b2e0c7fa1199014dc916ff2ad69d","0","k8s/lib/scripts/configure_k8s_weave.sh"
+"8164a4aafe691d3b366267f12cea74ad213c0ddd","Framework for patching existing vagrant boxes
+
+There are scenarios where, once an box is uploaded,
+the box needs to be updated with either files or
+packages.
+
+In this case, the configure_k8s_weave.sh was required
+to be updated.
+
+This commit provides an initial framework using which
+the box can be upgraded. This commit hard-codes the
+version of the box to be patched and the patch code
+itself. There will be enhancment requests raised to
+make this more generic.","af72776063910f7e48bc35d640182d3ab704b665","0","k8s/lib/vagrant/patch/Vagrantfile;k8s/lib/vagrant/patch/patch_k8s.sh;k8s/lib/vagrant/patch/patch_vagrantbox.sh"
+"c4c7560d7cfe52479256911460b3fa48b2652b43","Add a placeholder for patching openebs boxes","8164a4aafe691d3b366267f12cea74ad213c0ddd","0","k8s/lib/vagrant/patch/patch_openebs.sh"
+"c5070aa02b8c6e8788796491af74f37bba827d97","Fix typos in README.md","74ef242a66e42b646869a15bd0424e72f695b4fe","0","README.md"
+"a80fd22a5029d257f98503bed7b9e57c89b7b376","Merge pull request #329 from philippgille/patch-1
+
+Fix typos in README.md","74ef242a66e42b646869a15bd0424e72f695b4fe;c5070aa02b8c6e8788796491af74f37bba827d97","1",""
+"97b7135b83f16d375ecee3190bf4cb315b899760","Merge pull request #333 update doc with percona db example
+
+fixes #322","0cdbf6ada509718547dd3adf82e5790a68e1a8d1;23b859c76d059302d68758007d05592c9e8321af","1",""
+"1db03c7ae99578d0735cc254fa3bcb3334d2c5d0","Adds standard commit template
+
+1. Why is this change necessary ?
+Because we are trying to normalize our commit message styles.
+
+2. How does this change address the issue ?
+It suggests a uniform commit message template for future commits.
+
+fix: #289
+Size/S
+
+3. How to verify this change ?
+A `git commit` will open your choice of editor set as `core.editor`.
+
+4. What side effects does this change have ?
+None.","fca4c8f6c707c0eacd33f59a17873f0e3c6928aa","0","contribute/process/commit_template;contribute/process/pr-workflow-developer-doc.md"
+"810d0b2626835732950761513457e4f7eb907ba8","Merge pull request #344 from mahebbar/contribute-doc-#340
+
+Fixes #340","0c7c8e392a7c5ff8985d1793b98c5ecdf72cd4cb;bc10157e50f8b34c53eb5bbb01bdbe9838990094","1",""
+"4a84705b6775f0580946c1168eb88627fbd3c373","Move and improve commit template
+
+1. Why is this change necessary ?
+Issues, PR, commit templates will come under a single `.github`
+directory.
+
+2. How does this change address the issue ?
+- Addresses pull#336.
+        - Move the commit template to the `.github` directory.
+        - Add helpful sample points.
+
+3. How to verify this change ?
+Set the commit.template to the COMMIT_TEMPLATE and do `git commit`
+
+4. What side effects does this change have ?
+None
+
+5. Other details
+fix: #289
+Size/S","1db03c7ae99578d0735cc254fa3bcb3334d2c5d0","0",".github/COMMIT_TEMPLATE;contribute/process/commit_template;contribute/process/pr-workflow-developer-doc.md"
+"6b62697a7f32fd7420fb8f3e3d5f771a6c392d5b","Include minikube setup instructions
+
+Fixes #332 - validates that openebs can be run with minikube
+Fixes #350 - developer solutions category under setup
+Fixes #351 - sample instructions for setting up minikube
+
+Adds new document (rst) file for documentation developer solutions
+like minikube. This section will need to be further improved with
+links to developer options like modifying the PVC yaml files
+with openebs annotations.","cfdd48c2241c9be1615e5a7a303c13309720ff2e","0","documentation/source/index.rst;documentation/source/install/dev_solutions.rst"
+"2bc5afa51b9177d36a5ba14feb6f13428b903364","Fix for Issue #399
+------------------
+- Add missing versions of kubernetes and weave in all.yml.
+- Add logic to get the desired version of kubeadm, kubelet and kubectl from google cloud packages.
+- Address kubeadm issue.(refer:https://github.com/kubernetes/kubeadm/issues/291)
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","cfdd48c2241c9be1615e5a7a303c13309720ff2e","0","e2e/ansible/inventory/group_vars/all.yml;e2e/ansible/roles/k8s-localhost/defaults/main.yml;e2e/ansible/roles/k8s-localhost/tasks/main.yml"
+"61a35284c05f272a782eb97c0e0cf21f174e7fd1","Merge pull request #402 from yudaykiran/master
+
+Fix for #399: Ansible Playbook, now downloads the correct version kubernetes packages.","dee4d95ba8927346073d698dd74b0587a1784486;2bc5afa51b9177d36a5ba14feb6f13428b903364","1",""
+"14bba663d8069ab0eba7ecfdeaa1dc5278061560","Improve comments and add config to monitor vol
+
+**What this PR does / why we need it**:
+* This PR refers issue #341, #380
+* This PR adds prometheus-operator and config file to monitor openebs
+  cluster.
+* Earlier the config was not there to monitor controller and replica
+  volumes, now it will be able to monitor jiva controller and replica
+  endpoints.
+
+**How this commit address the issue**:
+* Prometheus now collects metrics from cadvisor, kubelet, node and pods.
+
+**How to verify this change**
+* After bringing up the openebs on vagrant, change directory `cd
+* openebs-monitoring`
+* Set up configmap by `kubectl create -f prometheus.yaml` and wait for
+* few seconds to let it configured well
+* Now run `kubectl create -f prometheus-operator.yaml`. It will launch
+* prometheus pod, deployment, service and node exporter.
+* Open new tab in terminal from outside the vagrant and do `ssh -NL
+* <port>:<localhost>:32514 ubuntu@<ip_address_of_node>`. For exp-: You
+* can specify any valid port and `172.28.128.3` as your
+* ip_address_of_node. or you can directly access prometheus browser on
+* your browser at the NodeIP:32514.
+* Now open `localhost:port` on your browser and you will be able to see
+* the expression browser of prometheus.
+
+**Note**:
+* PR [#106](https://github.com/openebs/mayaserver/pull/106) is dependent
+  on this commit, So it will not show you custom metrics exposed by
+  maya-apiserver.
+* Prometheus does not monitor openebs-provisioner as it is not running as service.
+* QoS will be added later, an issue [#387](https://github.com/openebs/openebs/issues/387)
+  is created regarding this.
+* Currently it's uses emptydir{} to store the data as .db file. So it's
+  data will be safe across container crashes but will be lost if pod dies.
+* Jiva-controller and Jiva-replica needs to have `/metrics` endpoints
+  otherwise it will have down status.","b55a47b9ce7c14d50a909ed191884affe4a76e56","0","k8s/openebs-monitoring/prometheus-operator.yaml;k8s/openebs-monitoring/prometheus.yaml"
+"7d4d8331f162aefd630a7f03eca936c8f5ab9910","Merge pull request #414 from ksatchit/issue#413
+
+Increase timeout in ansible role while waiting for k8s master to enter ""Ready"" status","009a153a259d657f032c0b0b24a4252a83f2d64d;3880036b97d3234d8f818db70222610e2995037a","1",""
+"49301dd63da6cf0c0a2e5afe2358e9cb90a8e020","Updates to test playbooks : Resolves postgres deploy failure & improves libiscsi-cleanup process
+------------------------------------------------------------------------------------------------
+- Postgresql statefulset deployment failure : This was caused due to a timing issue where the pods
+take more than a few sec to comeup, causing a a line in the playbook to fail on account of
+using invalid variable (it is null until pod instantiation is done). Updated this line to avoid
+the said error. Also, now the playbook verifies whether ""all"" the replicas (as mentioned in set.json
+file from crunchy-data) are UP.
+
+- libiscsi cleanup improvement : Added check whether all PVCs are deleted","f7f963945778c5ab270e8cf73c3c39f7a3c6978b","0","e2e/ansible/playbooks/compliance/iscsi/libiscsi-cleanup.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg.yml"
+"2d19e0d30a141e43a671998909a28c63b720a409","Merge pull request #429 from ksatchit/master
+
+Updates to test playbooks : Resolves postgres deploy failure & improves libiscsi-cleanup process","f4a23c0623746a9b5a8285a2d36498bd83c8494f;09f30bca442c7bd57b8c6dbae2249734875ebb8e","1",""
+"30450e45d93e73e30db361f8831c661818e0e967","Fix git update script that detects changes to openebs/e2e and triggers jenkins CI build
+with new test code
+
+Changes include :
+
+- Using git-diff to identify changes
+- Steps to get jenkins crumb & append into job trigger URL","7fb5b18c0222bedd2bb6b190d3a6890c1dd21f17","0","e2e/jenkins/git_update.sh"
+"da541daff909d78270d4af7901dc0d9956f41670","Merge pull request #435 from ksatchit/master
+
+Fix git update script that detects changes to openebs/e2e and triggers jenkins CI build","2770dd163882b36acf6fbb2e9c27879fa08fa6c6;30450e45d93e73e30db361f8831c661818e0e967","1",""
+"0e40a32a174d9bbf01bbaf9462e8085f400488c3","Setup Travis CI for documentation changes
+
+Fixes #443
+
+.travis.yaml
+ - adds sphinx build steps that converts warnings into errors
+ - inspiration: https://coderwall.com/p/wws2uq/have-travis-ci-test-your-sphinx-docs
+
+requirements.txt
+ - sphinx related packages","6667640ff6ca891a2ba3153610422ac1a011b321","0",".travis.yml;requirements.txt"
+"c29f427865442c9f3d777df8e200560aff55fd7d","Fixes #212: duplicate title in documentation","6667640ff6ca891a2ba3153610422ac1a011b321","0","documentation/source/contribute/contribute_openebs_doc.rst"
+"201fca548181452970adc54fd537d700186db973","Fix for issue #220. Made the python code PEP008 compliant.","da541daff909d78270d4af7901dc0d9956f41670","0","e2e/ansible/roles/inventory/files/generate-inventory.py;e2e/ansible/roles/inventory/files/passwordless.py;e2e/ansible/roles/inventory/files/utils.py"
+"f8b4520751824a4e56c429c11760735294c6fd26","Merge pull request #454 from waseem18/pep8-fix
+
+Made conf.py PEP8 compliant","6667640ff6ca891a2ba3153610422ac1a011b321;975bdf4ea5634e42d861ea182093004b7a494213","1",""
+"98db6708b88b181f5c07ec212de690e1fa07817c","Fix typos in PR workflow of developer doc","f8b4520751824a4e56c429c11760735294c6fd26","0","contribute/process/pr-workflow-developer-doc.md"
+"4a51bcf5706d27a9b38f43f47329ecff757a90b7","Merge pull request #455 from shovanch/patch-2
+
+Fix typo in PR workflow of developer doc","f8b4520751824a4e56c429c11760735294c6fd26;98db6708b88b181f5c07ec212de690e1fa07817c","1",""
+"dcf43b8951281c44348a7cab35c50f298252bc3d","Updated mix indentation
+
+Updated vagrantfile following [Ruby Style Guide](https://github.com/bbatsov/ruby-style-guide) indentation best practice:
+* Use two spaces per indentation level (aka soft tabs). No hard tabs.
+* Align the parameters of a method call if they span more than one line. When aligning parameters is not appropriate due to line-length constraints, single indent for the lines after the first is also acceptable.
+* If multiple lines are required to describe the problem, subsequent lines should be indented three spaces after the # (one general plus two for indentation purpose).","4a51bcf5706d27a9b38f43f47329ecff757a90b7","0","k8s/demo/Vagrantfile"
+"8ce2220ce343befbe8180f39ba365d883c392416","Merge pull request #457 from lisaychuang/patch-1
+
+Updated mix indentation, issue #456","4a51bcf5706d27a9b38f43f47329ecff757a90b7;974833652159445f4c02703275b512c60c1e6c14","1",""
+"5b2911f41e0f1d8fb2e2907d2789ea85ddd8e133","Merge pull request #448 from Endi1/pep8-compliance-#220
+
+Fix for issue #220. Made the python code PEP008 compliant.","8ce2220ce343befbe8180f39ba365d883c392416;2db8474965e645418e43460e576a1e3f6ebe2553","1",""
+"7fe8ea77c77f0e5b294dfd2e09a295dc2cd77c21","Merge pull request #447 from adsrc/duplicate-title-in-documentation-#212
+
+Fixes #212: duplicate title in documentation","5b2911f41e0f1d8fb2e2907d2789ea85ddd8e133;c29f427865442c9f3d777df8e200560aff55fd7d","1",""
+"c20a2b27861aa459983b9f77560aaef606183913","Fixes the issue #477.
+- The condition to validate the state of the master has been modified.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","3abcdc1dff71bccb2941b48ba5bcefdf0fef8ea6","0","e2e/ansible/roles/k8s-openebs-operator/tasks/main.yml"
+"4bc96a7171f9792582cb9f2264949be08ed54b9c","Merge pull request #481 from yudaykiran/master
+
+Partially Fixes the issue #477.","3abcdc1dff71bccb2941b48ba5bcefdf0fef8ea6;c20a2b27861aa459983b9f77560aaef606183913","1",""
+"128fafae3cdc8bb3ed5a0a72bda66e7a6b088850","Fix for issue #353
+- Create Headless Service for MongoDB.
+- Create StatefulSet for MongoDb with ReplicaSet set to 3.
+- Use OpenEBS Storage in volumeClaimTemplates.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","4bc96a7171f9792582cb9f2264949be08ed54b9c","0","k8s/demo/mongodb/mongo-statefulset.yml"
+"97f4c6278d24697abfd267407da75e19beb5b646","Code Structuring FAQ: Add links to referenced repositories and content fixes
+
+Added links to referenced repositories in FAQ and some content fixes","ee8017316cbcde854d30e18b289ea14a5307b8f5","0","contribute/design/code-structuring.md"
+"923814e443702218e60bf679d9c1062e516d5b0a","Merge pull request #497 from CodeB9/master
+
+Code Structuring FAQ: Add links to referenced repositories and content fixes","ee8017316cbcde854d30e18b289ea14a5307b8f5;97f4c6278d24697abfd267407da75e19beb5b646","1",""
+"230f8d4fd5d4462b549b65dcec4a76aca468baa4","Fix for issue #458
+- Create Headless Service for Apache Cassandra.
+- Create StatefulSet for Apache Cassandra with ReplicaSet set to 3.
+- Use OpenEBS Storage in volumeClaimTemplates.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","0b6f148bcd70f0ca7a05c3ecd61ca333c7b1909e","0","k8s/demo/cassandra/cassandra-service.yaml;k8s/demo/cassandra/cassandra-statefulset.yaml"
+"febf7ea6b9a630ed951bb0f6b6465d5de771ebcf","Fix for issue #353 and #458:
+
+- Add additional storage classes for MongoDB and Apache Cassandra.
+- Use openebs-mongodb storage class for MongoDB StatefulSet.
+- Use openebs-cassandra storage class for Apache Cassandra StatefulSet.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","ab83d7c91aaee0a55a8699fb9f34e578619327e5","0","k8s/demo/cassandra/cassandra-statefulset.yaml;k8s/demo/mongodb/mongo-statefulset.yml;k8s/openebs-storageclasses.yaml"
+"da67d1d959a7dd43a843fbef0eb1c7c2c9709c5a","Merge pull request #504 from yudaykiran/master
+
+Initial commit for Apache Cassandra support in OpenEBS.
+
+Fixes #353 
+Fixes #458","e3b1bb47f38aafe57431e63a3977c7fe993dd74f;febf7ea6b9a630ed951bb0f6b6465d5de771ebcf","1",""
+"7ffaa2ce4dac6b0254a463faa5bd9258dc0e2032","Merge pull request #562 from cxong/patch-1
+
+Replace `/home/vagrant` with `$HOME` #518","a12fe9fa9b9f0cd24c9d5b1e51973e1a8e8c453e;ae0fefdcdb7a664ead1ebea02316532841e1b535","1",""
+"d414a3732589da896ed705c5befd093703b0eab7","Added index for TODO documentation
+
+Fixes #445 by adding an index for TODO documentation that will allow
+content writers to include a tag on individual pages that will be
+referenced in the Contribute Docs.","41334b399a62d4e8434a4f466058091a429083ad","0","documentation/source/contribute/contribute_openebs_doc.rst"
+"34404d238787f83b0bf9e5d05e74e59bb7fc3b6e","Fix for Issue #595
+
+- Make changes to the regex expression to be inline with the changes made to configure_k8s_master.sh.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","539a6969b1c3d4054d2f709166d8d6acd1539c96","0","e2e/ansible/roles/k8s-localhost/tasks/main.yml"
+"cbf8388dbff39d39e74d820b9ffb29ea2df0eca2","Merge pull request #598 from yudaykiran/master
+
+Fix for Issue #595","539a6969b1c3d4054d2f709166d8d6acd1539c96;ce2267f2cc77f69253774bffc505b6d5d1175238","1",""
+"7973c327dae2ddd64616469151f34383ef3c9cf3","Fix for Issue #416 and Partial fix for Issue #436.
+- Add logic in the Jenkins job file to output build failed if any of the tests failed.
+- Improve Slack notifications by also adding the commit related details in the notifications.
+- Update documentation reflecting the changes in the Job file.
+- Add steps to configure the Slack Plugin for Jenkins in the documentation.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","cbf8388dbff39d39e74d820b9ffb29ea2df0eca2","0","e2e/jenkins/README.md"
+"eb9471c462765dbdb2b01148f96d43ece02f8780","PEP8 error (Unused import) corrected
+
+Signed-off-by: debojitkakoti <debojkakoti88@gmail.com>","6518171b45b9df550a8cecdf53f06b84e9096edd","0","e2e/ansible/roles/inventory/files/generate-inventory.py"
+"a0911a60285510bca9eea58dff1013c61a58d015","Merge pull request #609 from debojitkakoti/pep8error
+
+[PEP8] Fix unused import","36b6b13f6f0598827bf1fdb3ac71577f33c3be79;eb9471c462765dbdb2b01148f96d43ece02f8780","1",""
+"28e0cf37ef0ee903d347ab7700537eba17a8e2df","Merge pull request #603 from yudaykiran/master
+
+Fix for Issue #416 and Partial fix for Issue #436.","a0911a60285510bca9eea58dff1013c61a58d015;7973c327dae2ddd64616469151f34383ef3c9cf3","1",""
+"c51aadb75ff8c31bde2b831c0bafbad62c25725d","Fix for issue #416 and partial fix issue #436
+- Implement review comments for pull request #603
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","7973c327dae2ddd64616469151f34383ef3c9cf3","0","e2e/jenkins/README.md"
+"34505d40c990de73b558f7f07679096e7beb1d65","Fixes for issues #618 and #619
+----------------------------------------------------------------------------------------
+- Added retry mechanism to verify maya-apiserver is in ""Running"" state before deploying
+  percona application
+
+- Modified test steps to pull mysql-client image instead of building it on the kubernetes
+  node","1f98c92f294cf1dd260657a996a8a35d751f54e7","0","e2e/ansible/playbooks/hyperconverged/test-k8s-percona-mysql-pod/k8s-percona-pod.yml"
+"7917a70a474dcb4fc32ab30a3701f3fbbf45ce04","Merge pull request #623 from ksatchit/master
+
+Fixes for issues #618 and #619","b9ea40d53b38b4e7b739a68256da27a362c8782f;615a05aae7047959b1dfdd705672056e20c64da5","1",""
+"e777aaaad6554bd634cd43aaf033305d5e6625b6","Merge pull request #626 from ksatchit/master
+
+Fix for issue #569","7917a70a474dcb4fc32ab30a3701f3fbbf45ce04;a908db9034d2403f39a499ac656f4734c677bb85","1",""
+"010ba14563b9ad104c669d78319ba09698c8e0a4","Fixes for issue #620
+--------------------
+- Improved the status check procedure & the failure handling mechanism
+  for pvc deployment","a908db9034d2403f39a499ac656f4734c677bb85","0","e2e/ansible/playbooks/compliance/iscsi/libiscsi.yml"
+"0cbcd02c24f9ee58f15cd373726df3ecaf5c04f9","Merge pull request #627 from ksatchit/master
+
+Fix for issue #620","e777aaaad6554bd634cd43aaf033305d5e6625b6;0df96cbf7c1a219aa6e8f89f12a3a7dddf153741","1",""
+"9223af5ff610e1e6ea83d995b9b78fb167bbacdb","Replace apt module with apt-get shell command in playbook pre-requisites
+----------------------------------------------------------------------------------------
+
+- The ansible apt module executes the apt-get update command as part of package installation,
+which randomly fails due to failed update of one or more packages (Hash sum mismatch)
+
+- This change replaces the package installation into two separate steps, executed with the
+  shell module to : a) perform update by ignoring errors b) Install package","0cbcd02c24f9ee58f15cd373726df3ecaf5c04f9","0","e2e/ansible/playbooks/compliance/iscsi/libiscsi-prerequisites.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-crunchy-postgres/k8s-crunchy-pg-prerequisites.yml;e2e/ansible/playbooks/hyperconverged/test-k8s-percona-mysql-pod/k8s-percona-pod-prerequisites.yml"
+"6eef98a40ff6c7f722c0586e533811be5361e98e","Merge pull request #636 from abhisheklakra007/patch-1
+
+Update resources for CI test suite","101aee599861c9e084efaadbb96be43b63ab5be0;264322efe3f077200ab45a911ab322870eb3775a","1",""
+"d3e0a289453c5876d31cf193f6bc25549487628f","Removed duplicate  $ ./oebs-cloud.sh command 
+
+Fixes #649","6667640ff6ca891a2ba3153610422ac1a011b321","0","documentation/source/install/cloud_solutions.rst"
+"b3c9e5fc7139f6d42e444c34d7f11ed56dbc932e","Merge pull request #1 from adsrc/fix-issue-649
+
+Removed duplicate  $ ./oebs-cloud.sh command","6667640ff6ca891a2ba3153610422ac1a011b321;d3e0a289453c5876d31cf193f6bc25549487628f","1",""
+"f06ac7c83b76e051925ed8643431c0bd5e984b5c","Merge pull request #650 from adsrc/master
+
+Fixes #649 - Remove duplicate entries","2f1a35d485b9323792bd404bde07dadc87575280;b3c9e5fc7139f6d42e444c34d7f11ed56dbc932e","1",""
+"68e226ea74c7f64ea3032f1c708fc58735888882","Fix for Issue #638
+
+- Refactor the storage classes for OpenEBS.
+- Update the storage class changes to reflect in all the demo applications.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","f06ac7c83b76e051925ed8643431c0bd5e984b5c","0","e2e/ansible/openebs-on-premise-deployment-guide.md;e2e/ansible/playbooks/compliance/iscsi/test-pvc.yaml;k8s/demo/crunchy-postgres/set.json;k8s/demo/percona/README.md;k8s/demo/specs/demo-fio-openebs.yaml;k8s/demo/specs/demo-vdbench-openebs.yaml;k8s/demo/vdbench/demo-vdbench-openebs.yaml;k8s/openebs-storageclasses.yaml;k8s/vagrant/README.md"
+"b1fd40a33ec72ab6b2c0d430836db3c8404d1e57","Add known issues to changelog","3d78fea01e13a4ae2d0b4a81e7f8a9a7072ff8f3","0","documentation/source/release_notes/releasenotes.rst"
+"bec0cf7da6d04874641fc1d98959aa44259134ad","Include pod election logic for mongodb statefulset - Fixes issue #654
+---------------------------------------------------------------------
+- A kubernetes sidecar associated with the mongodb containers is used
+  to implement the pod election logic and generally manage the replicaset.","f06ac7c83b76e051925ed8643431c0bd5e984b5c","0","k8s/demo/mongodb/mongo-statefulset.yml"
+"63aff82ace7ca5be780c79c4bbd904c27cff5b39","Add openebs-exporter to monitor openEBS Volume
+
+**What this PR does / why we need it**:
+
+* This PR refers issue #392, #264, #266, #272
+* This PR adds openebs-exporter to monitor OpenEBS volume stats
+
+**How this commit address the issue**:
+
+* Prometheus now collects metrics from openebs-exporter
+* Updated the config file of prometheus to see the latest changes
+
+**How to verify this change**
+* After bringing up the openebs on vagrant, change directory `cd
+  /vagrant/openebs-monitoring`
+* Set up configmap by `kubectl create -f prometheus.yaml` and wait for
+  few seconds to let it configured well
+* Now run `kubectl create -f prometheus-operator.yaml`. It will launch
+  prometheus pod, deployment, service and node exporter.
+* Now you can directly access prometheus expression browser on your
+* browser
+  at the NodeIP:32514. (Do ifconfig in kubemaster-01 and it will be like
+  enp0s8)
+
+**Note**:
+* openebs-exporter is depend on [my
+* repo](https://github.com/utkarshmani1997)","f06ac7c83b76e051925ed8643431c0bd5e984b5c","0","k8s/vagrant/1.7.5/openebs-monitoring/openebs-exporter.yaml;k8s/vagrant/1.7.5/openebs-monitoring/prometheus.yaml"
+"8a26d4d68b9dde4cf068560a3ef0e9611c1ec503","Merge pull request #653 from mahebbar/beginners-guide-specify-k8s-version-#633
+
+Add known issues to changelog","f06ac7c83b76e051925ed8643431c0bd5e984b5c;6af062649f969b371d5a4ab13e87f0fdce90130b","1",""
+"d64ba0e097e1157b4b5e2e37172d9a82a261ae68","Merge pull request #655 from ksatchit/master
+
+Include pod election logic for mongodb statefulset - Fixes issue #654","8a26d4d68b9dde4cf068560a3ef0e9611c1ec503;bec0cf7da6d04874641fc1d98959aa44259134ad","1",""
+"47a66ebcc6f465a70da0ed73f56b4c836c45786f","Merge pull request #652 from yudaykiran/master
+
+Fix for Issue #638","d64ba0e097e1157b4b5e2e37172d9a82a261ae68;68e226ea74c7f64ea3032f1c708fc58735888882","1",""
+"30713e14dc486975c03a0ed7e291f5b8bc0755ae","Fix for Issue #608
+- Add script run.sh to create secrets and statefulset of RabbitMQ.
+- Add YAML configuration for creating statefulset cluster of RabbitMQ with volume as OpenEBS.
+- Add script clean.sh to perform the cleanup operation of RabbitMQ statefulset.
+
+Signed-off-by: yudaykiran <udaykiran.y@gmail.com>","457d0e9cdc3b5e482799f653767d9aa7111af40c","0","k8s/demo/rabbitmq/cleanup.sh;k8s/demo/rabbitmq/rabbitmq-statefulset.yaml;k8s/demo/rabbitmq/run.sh"
+"1bff7b50214437b3df9286e01308a46dea45f4e3","Fix general typos","2ecacaf07f10e7cc7f05ac7a7be25d98359842ce","0","documentation/source/getting_started/ha_storage.rst;documentation/source/install/install_usecases.rst;documentation/source/release_notes/releasenotes.rst;e2e/ansible/ansible.cfg;e2e/jenkins/README.md;k8s/dedicated/iscsid.conf;k8s/dedicated/tutorial-ubuntu-1604-baremetal.md;k8s/demo/kafka/04-kafka-config.yml;k8s/demo/percona/README.md;k8s/demo/scripts/setup_k8s_host.sh;k8s/lib/plugin/flexvolume/openebs-iscsi;k8s/lib/scripts/configure_k8s_host.sh;k8s/openebs-monitoring/prometheus-operator.yaml;k8s/vagrant/README.md"
+"8bb139e745e4d7655abcabfc68fc1227c7b2fde5","Merge pull request #662 from yudaykiran/master
+
+Fix for Issue #608","373467700a46fdde87a45655086b4d8b61134560;30713e14dc486975c03a0ed7e291f5b8bc0755ae","1",""
+"fe4c3688d972fdc083a4d29084bbbc2ea49ba86a","Merge pull request #668 from enzosk8/typos
+
+Fix general typos","2ecacaf07f10e7cc7f05ac7a7be25d98359842ce;1bff7b50214437b3df9286e01308a46dea45f4e3","1",""
+"a1078456bdb403e4de92adb0a23a76907360b028","Fix the icon link","fe4c3688d972fdc083a4d29084bbbc2ea49ba86a","0","k8s/charts/openebs/Chart.yaml"
+"57297239bedb137970f477504bca901987ced93f","Fix | PEP8 | Rename generate-inventory.py to generate_inventory.py in openebs/e2e/ansible/roles/inventory/files","6eef98a40ff6c7f722c0586e533811be5361e98e","0","e2e/ansible/inventory/README.md;e2e/ansible/inventory/machines.in;e2e/ansible/roles/inventory/files/generate_inventory.py;e2e/ansible/roles/inventory/tasks/main.yml;e2e/ansible/templates/dedicated/machines.dedicated;e2e/ansible/templates/hyperconverged/machines.hyperconverged"
+"d6c7ae279f303a47b7a43ae4d37156af7f3b6d3e","Merge pull request #680 from mathagician/issue-678
+
+Rename generate-inventory.py to generate_inventory.py","760549d0ab8ee37c4ea248b5ed64e1cec91a7e90;57297239bedb137970f477504bca901987ced93f","1",""
+"70bfd66567dd679869b88270570a7658790cc165","Update helm chart README with parameters (#676)
+
+Update helm chart README with parameters
+
+* Fix name","d6c7ae279f303a47b7a43ae4d37156af7f3b6d3e","0","k8s/charts/openebs/README.md"
+"8659cd5b26ee2e3107116aadd7747387ce8d832f","Merge pull request #682 from Hrishike/master
+
+EFK stack using OpenEBS as the volume provisioner
+Update README for running Kafka with OpenEBS
+Initial commit for cockroachDB
+
+Fixes #611 
+Fixes #667","70bfd66567dd679869b88270570a7658790cc165;8a4ad1e39d5eaa117ad567db59f8d12faf2a4734","1",""
+"d672d214a803659ac77da98902cd343fe251d42d","Merge pull request #686 from ananya7/patch-1
+
+Removing repeated mentioned slack join link","8659cd5b26ee2e3107116aadd7747387ce8d832f;954bf1cdfbf255a2b5ce02c43193fa4e51445aa9","1",""
+"85b1ca3a0b60e6a63f29ee85b6a386b0febe1aeb","Merge pull request #673 from kmova/master
+
+Provide the correct link in openebs helm charts","d672d214a803659ac77da98902cd343fe251d42d;a1078456bdb403e4de92adb0a23a76907360b028","1",""
+"8cc77e6c2e615740e27c5c5abb77299bfa7e56a6","Update README.md
+
+Removed typos.","adc4a8bab94412b1f3a72e12ca926515a43ac1de","0","documentation/README.md"
+"ddaaf8cdf2ef5067db3941c8779be7a6b0b05bde","Merge pull request #720 from jishnujayakumar/patch-1
+
+Update README.md","adc4a8bab94412b1f3a72e12ca926515a43ac1de;8cc77e6c2e615740e27c5c5abb77299bfa7e56a6","1",""
+"aaf9f21dd6120bf1ac72dca9d0f5bed613ff884d","add Readme for openebs-monitoring
+
+**What this PR does / why do we need it** :
+
+* This PR refers to issue #390
+* This PR adds Readme for the openebs-monitoring. It has all the
+  instructions about how to launch prometheus.","ddaaf8cdf2ef5067db3941c8779be7a6b0b05bde","0","k8s/openebs-monitoring/README.md"
+"d3d3845154c4247a7357896ebc7dacc9f74321c1","spelling mistake corrected","ddaaf8cdf2ef5067db3941c8779be7a6b0b05bde","0","documentation/source/install/cloud_solutions.rst"
+"41e9fb917dbcf2f7ac28343b19d3432f26cf05fb","Merge pull request #726 from benda1997/master
+
+spelling mistake corrected","ddaaf8cdf2ef5067db3941c8779be7a6b0b05bde;d3d3845154c4247a7357896ebc7dacc9f74321c1","1",""
+"45fef86509d7c50f456d93d7e70b587f8a5e0b4d","Update setup_ara filename in documentation
+Closes https://github.com/openebs/openebs/issues/723","41e9fb917dbcf2f7ac28343b19d3432f26cf05fb","0","documentation/source/install/on_premise_solutions.rst;e2e/ansible/openebs-on-premise-deployment-guide.md"
+"4152681ef856e34355ec95db4a575da35ee8b662","Add retention-period and Qos policy in prometheus deployment
+
+**What this PR does** :
+
+* This PR add Qos policies and retention period for metrics
+  collection in prometheus.
+* Fixes#387
+* Fixes#393
+
+**why we need it** :
+
+* It's good practice to have Qos defined for the pods that limits
+  the use of resource.
+* This further opens scope for implementing alertmanager (issue#326)
+
+**Special notes for your reviewer** :
+
+* Please allocate minimum 2GB RAM per node.","a752afefc1e1dc8978736249a6e78a042770647d","0","k8s/openebs-monitoring/prometheus-env.yaml;k8s/openebs-monitoring/prometheus-operator.yaml;k8s/openebs-monitoring/prometheus.yaml"
